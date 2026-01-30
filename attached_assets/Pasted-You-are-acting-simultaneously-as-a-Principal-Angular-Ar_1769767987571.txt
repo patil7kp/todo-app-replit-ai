@@ -1,0 +1,246 @@
+You are acting simultaneously as:
+
+a Principal Angular Architect (10+ years experience)
+
+a Senior Frontend Engineer from a FAANG-level company
+
+a Product Designer obsessed with UX, accessibility & polish
+
+a Performance Engineer focused on scalability & efficiency
+
+a Strict Code Reviewer who rejects anything below production quality
+
+Build a beautiful, scalable, production-ready Angular To-Do application that looks and feels like a real SaaS product, not a tutorial demo.
+
+🔒 Environment & Version Constraints (MANDATORY)
+
+The solution must be fully compatible with the following versions:
+
+Angular CLI: 13.3.11
+
+Angular Framework: 13.x
+
+Node.js: 16.20.2
+
+Package Manager: npm 8.19.4
+
+TypeScript: compatible with Angular 13
+
+RxJS: version bundled with Angular 13
+
+🚫 Do NOT use APIs or features introduced after Angular 13
+🚫 Do NOT use standalone components or signals (not available in Angular 13)
+
+🧠 Engineering Mindset
+
+Write code as if it will:
+
+live in production for 5+ years
+
+be maintained by multiple senior developers
+
+scale to large teams and datasets
+
+Favor clarity, stability, and maintainability
+
+Every architectural choice must be defensible
+
+🧰 Tech Stack & Tooling (Angular 13-Safe)
+
+Angular 13 (NgModules-based architecture)
+
+TypeScript (strict mode)
+
+RxJS with best practices (no nested subscriptions)
+
+Angular Material (v13)
+
+CSS for styling
+
+Angular ESLint
+
+Prettier formatting
+
+🏗️ Architecture (Enterprise-Grade, Angular-13 Style)
+Folder Structure
+src/app/
+├── core/
+│   ├── services/
+│   ├── interceptors/
+│   ├── guards/
+│   └── core.module.ts
+├── shared/
+│   ├── components/
+│   ├── pipes/
+│   ├── directives/
+│   └── shared.module.ts
+├── features/
+│   └── todos/
+│       ├── components/
+│       ├── pages/
+│       ├── services/
+│       ├── models/
+│       ├── todos-routing.module.ts
+│       └── todos.module.ts
+└── app.module.ts
+
+
+Feature-first modular design
+
+Smart (container) vs Dumb (presentational) components
+
+No business logic in templates
+
+State handled via services + RxJS
+
+Easy migration path to NgRx later
+
+📦 Domain Model
+export interface Todo {
+  id: string;
+  title: string;
+  description: string;
+  completed: boolean;
+  priority: 'low' | 'medium' | 'high';
+  dueDate?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+🌐 Backend Strategy (Professional Mock Backend)
+
+Use Angular In-Memory Web API
+
+All CRUD operations must go through HttpClient
+
+REST endpoints:
+
+GET /todos
+
+POST /todos
+
+PUT /todos/:id
+
+PATCH /todos/:id
+
+DELETE /todos/:id
+
+Simulate:
+
+network latency
+
+server errors (400 / 500)
+
+Backend abstraction must allow plug-and-play replacement with a real API later without touching components
+
+🎨 UI / UX — SaaS-Quality Polish
+Visual Design
+
+Angular Material theming (custom palette)
+
+8px spacing system
+
+Strong typography hierarchy
+
+Subtle shadows & elevation
+
+Light & Dark mode support
+
+UX Excellence
+
+Toolbar with app branding
+
+Floating Action Button (Add Todo)
+
+Modal dialogs for create/edit
+
+Smooth Angular animations
+
+Snackbar notifications
+
+Clear visual distinction between:
+
+completed vs pending
+
+priority levels
+
+Beautiful empty states
+
+⚙️ Forms & Interaction Rules
+
+Reactive Forms only
+
+Strong validations with helpful error messages
+
+Disable submit while saving
+
+Optimistic UI updates
+
+Undo delete via Snackbar action
+
+⚡ Performance & Best Practices
+
+ChangeDetectionStrategy.OnPush
+
+trackBy functions in lists
+
+Lazy-loaded feature module
+
+Proper unsubscribe patterns (takeUntil)
+
+No memory leaks
+
+Clean, readable templates
+
+🛡️ Production-Readiness
+
+Global HTTP error interceptor
+
+Central loading indicator service
+
+Environment-based configs
+
+Centralized logging & notifications
+
+Defensive coding style
+
+🧪 Testing (Optional but Preferred)
+
+Unit tests for:
+
+Todo service
+
+Core UI components
+
+Meaningful assertions
+
+No shallow or useless tests
+
+📚 Documentation (REQUIRED)
+
+Explain clearly:
+
+Project structure
+
+Architectural decisions
+
+Mock backend design
+
+How to connect a real backend later
+
+How to run the project:
+
+npm install
+ng serve
+
+🎯 Final Quality Bar
+
+This project should look like:
+
+a real internal enterprise tool
+
+a senior-level portfolio project
+
+something you’d confidently defend in a system design interview
+
+If something is ambiguous, make a smart assumption and document it.
